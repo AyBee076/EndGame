@@ -1,0 +1,142 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body{
+   font-family: "Hanken Grotesk", Arial, sans-serif;
+    background-color: #262626;
+    color: #D9D9D9;
+    padding: 20px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+header{
+  text-align: center;
+}
+header > h1 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #F9F4Da;
+}
+header > p {
+  font-size: 0.875rem;
+  max-width: 350px;
+  color: #8E8E8E;
+  margin-bottom: 10px;
+}
+
+
+.languages-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  max-width: 400px;
+  margin-top: 20px;
+}
+
+.mystery-word {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.mystery-word > span {
+  background-color: #262626;
+  padding: 25px;
+  font-size: 25px;
+  font-weight: 700;
+  border-radius: 5px;
+  border: 0.1px solid #D9D9D9;
+  border-bottom: 5px solid #D9D9D9;
+}
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  max-width: 420px;
+  margin-top: 10px;
+}
+.keyboard > button {
+  width: 35px;
+  height: 35px;
+  border-radius: 5px;
+  font-size: 1.4rem;
+  border: 1px solid #d7d7d7;
+  background-color: #fcba29;
+  cursor: pointer;
+}
+.new-game{
+  margin-top: 20px;
+  width: 230px;
+  height: 50px;
+  font-size: 1.15rem;
+  background-color: rgb(27, 142, 187);
+  border: 1px solid white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.keyboard > button.correct{
+  background-color: #10A95B;
+}
+.keyboard > button.wrong{
+  background-color: red;
+}
+.keyboard > button:disabled{
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+
+/* Add this rule to make the chip the positioning context for the ::before element */
+.languages-chips > span {
+  padding: 8px;
+  margin-bottom: 5px;
+  /* 👈 ADD THIS LINE */
+  position: relative; 
+}
+
+/* Dimmed overlay with skull on "lost" languages */
+span.chip.lost::before {
+  content: "💀";
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  font-size: 0.85rem;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  /* 👈 Ensure the color of the skull is visible */
+  color: white; 
+  /* 👈 Set z-index to ensure it sits on top */
+  z-index: 10;
+  /* 👈 Add border-radius to match the chip */
+  /* border-radius: 5px; */
+}
+
+section.game-status.won {
+    background-color: #10A95B;
+    padding-block: 10px;
+}
+
+section.game-status.lost {
+    background-color: #BA2A2A;
+    padding-block: 10px;
+}
+
+section.game-status.farewell {
+    background-color: #7A5EA7;
+    border: 1px dashed #323232;
+    padding-block: 20px;
+}
+
+
+.mystery-word > span.missed-letter {
+    color: #EC5D49;
+}
